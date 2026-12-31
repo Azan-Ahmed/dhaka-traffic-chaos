@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dhaka Traffic Chaos</title>
+<meta name="description" content="A small canvas driving game about surviving Dhaka traffic: rickshaws, CNGs, buses, near misses and one very useful horn.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="layout">
+  <aside class="panel">
+    <p class="kicker">Mirpur Road &middot; rush hour</p>
+    <h1>Dhaka<br>Traffic<br>Chaos</h1>
+    <p class="lede">Three lanes. No rules anyone follows. Thread past rickshaws, CNGs and buses &mdash; the closer the shave, the bigger the combo.</p>
+
+    <dl class="legend">
+      <div><dt><span class="swatch swatch-rickshaw"></span>Rickshaw</dt><dd>Slow. Drifts. Cuts in. Honk to move it.</dd></div>
+      <div><dt><span class="swatch swatch-cng"></span>CNG</dt><dd>Stops whenever it feels like it.</dd></div>
+      <div><dt><span class="swatch swatch-bus"></span>Bus</dt><dd>Wide. Owns its lane. Give it room.</dd></div>
+      <div><dt><span class="swatch swatch-car"></span>Car</dt><dd>The only predictable thing here.</dd></div>
+    </dl>
+
+    <div class="keys" aria-label="Keyboard controls">
+      <p><kbd>&larr;</kbd><kbd>&rarr;</kbd> or <kbd>A</kbd><kbd>D</kbd> steer</p>
+      <p><kbd>&uarr;</kbd><kbd>&darr;</kbd> or <kbd>W</kbd><kbd>S</kbd> speed</p>
+      <p><kbd>Space</kbd> honk &nbsp;&middot;&nbsp; <kbd>P</kbd> pause</p>
+    </div>
+  </aside>
+
+  <section class="stage" aria-label="Game">
+    <div class="hud" aria-live="off">
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hud-score">0</span>
+      </div>
+      <div class="hud-item hud-combo" id="hud-combo-wrap">
+        <span class="hud-label">Combo</span>
+        <span class="hud-value" id="hud-combo">&times;1.0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Distance</span>
+        <span class="hud-value" id="hud-distance">0 m</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Speed</span>
+        <span class="hud-value"><span id="hud-speed">0</span><small> km/h</small></span>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="game" width="420" height="640" aria-label="Dhaka Traffic Chaos game canvas"></canvas>
+
+      <div class="overlay" id="overlay-start">
+        <p class="overlay-kicker">Ready when you are</p>
+        <h2>Survive the road.</h2>
+        <ul class="instructions">
+          <li>Steer with <strong>arrow keys / WASD</strong>, swipe, or the buttons below.</li>
+          <li><strong>Space</strong> honks &mdash; rickshaws ahead will shuffle aside.</li>
+          <li>Near misses build your <strong>combo multiplier</strong>. Crashing ends it.</li>
+        </ul>
+        <button class="btn btn-primary" id="btn-start" type="button">Start driving</button>
+        <p class="overlay-note" id="start-best"></p>
+      </div>
+
+      <div class="overlay hidden" id="overlay-pause">
+        <p class="overlay-kicker">Paused</p>
+        <h2>Tea break.</h2>
+        <button class="btn btn-primary" id="btn-resume" type="button">Resume</button>
+        <button class="btn" id="btn-restart-pause" type="button">Restart</button>
+      </div>
+
+      <div class="overlay hidden" id="overlay-over">
+        <p class="overlay-kicker">Crash</p>
+        <h2 id="over-title">That was a bus.</h2>
+        <div class="results">
+          <div><span>Score</span><strong id="over-score">0</strong></div>
+          <div><span>Best</span><strong id="over-best">0</strong></div>
+          <div><span>Distance</span><strong id="over-distance">0 m</strong></div>
+          <div><span>Near misses</span><strong id="over-near">0</strong></div>
+        </div>
+        <p class="overlay-note" id="over-record"></p>
+        <button class="btn btn-primary" id="btn-restart" type="button">Drive again</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="controls-left">
+        <button class="btn btn-touch" id="btn-left" type="button" aria-label="Steer left">&#8592;</button>
+        <button class="btn btn-touch" id="btn-right" type="button" aria-label="Steer right">&#8594;</button>
+      </div>
+      <button class="btn btn-honk" id="btn-honk" type="button">
+        Honk
+        <span class="honk-cooldown" id="honk-cooldown"></span>
+      </button>
+      <div class="controls-right">
+        <button class="btn btn-touch" id="btn-pause" type="button" aria-label="Pause or resume">&#10073;&#10073;</button>
+        <button class="btn btn-touch" id="btn-mute" type="button" aria-label="Toggle sound" aria-pressed="false">&#9834;</button>
+      </div>
+    </div>
+    <p class="hint">Swipe on the road to steer &middot; tap the road to honk</p>
+  </section>
+</main>
+
+<footer>
+  <span>Dhaka Traffic Chaos</span>
+  <span>Built with plain HTML, CSS and canvas. No images, no libraries.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
