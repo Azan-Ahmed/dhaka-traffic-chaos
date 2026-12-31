@@ -1,5 +1,9 @@
 # Dhaka Traffic Chaos
 
+[![CI](https://github.com/Azan-Ahmed/dhaka-traffic-chaos/actions/workflows/ci.yml/badge.svg)](https://github.com/Azan-Ahmed/dhaka-traffic-chaos/actions/workflows/ci.yml)
+
+![Dhaka Traffic Chaos mid-drive, threading past rickshaws, a CNG and a car](docs/screenshot.png)
+
 A small canvas driving game about surviving rush hour in Dhaka. Three lanes, no rules anyone follows: rickshaws drift and cut in, CNGs stop whenever they feel like it, and buses own whichever lane they are in. Thread past them as closely as you dare — near misses build a combo multiplier, and your horn is genuinely useful for once.
 
 **Live demo:** https://azan-ahmed.github.io/dhaka-traffic-chaos/
